@@ -191,6 +191,12 @@ describe('the gate', () => {
       expect(d.action).toBe('respond');
     }
   });
+
+  it('treats a malformed session cookie as signed out instead of crashing', async () => {
+    const decision = await decide(req('/api/sync', { cookie: `${SESSION_COOKIE}=%E0%A4%A` }), env);
+    expect(decision.action).toBe('respond');
+    if (decision.action === 'respond') expect(decision.response.status).toBe(401);
+  });
 });
 
 describe('sign in', () => {
