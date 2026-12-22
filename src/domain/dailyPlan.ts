@@ -659,7 +659,7 @@ export function selectCandidates(candidates: PlanCandidate[], slots: number, tak
 export interface DailyPlanItem {
   view: TaskView;
   quest: Quest | null;
-  /** "→ Score 1350+ on the SAT" style link to what this task advances. */
+  /** "→ Run a half marathon" style link to what this task advances. */
   linkLabel: string | null;
   linkTo: string | null;
 }
